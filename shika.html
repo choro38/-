@@ -93,6 +93,20 @@ h1{font-size:1.45rem;margin:0;line-height:1.35}
 .wlist{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .wlist li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
 .wlist .a{color:var(--ok);font-weight:700;margin-top:4px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.more{grid-template-columns:1fr}}
+.more .cat{min-height:0;border-left-width:4px;border-left-color:var(--sub)}
+.more .cat .nm{font-size:1rem}
+.dq{margin-bottom:12px}
+.dq .qtext{font-size:1rem}
+.ans{margin-top:10px;padding:10px 12px;background:var(--blank);border-radius:10px;font-size:.95rem}
+.ans .pt{margin-top:6px;color:var(--sub);font-size:.85rem}
+.self{display:flex;gap:8px;margin-top:10px}
+.self button{flex:1;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.self button.on.o{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.self button.on.t{background:var(--note-bg);border-color:var(--star);color:var(--note)}
+.self button.on.x{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
+.btn.small{padding:7px 14px;font-size:.88rem}
 @media (prefers-reduced-motion:no-preference){.bar>i{transition:width .3s}}
 </style>
 </head>
@@ -109,15 +123,19 @@ const D = {
 "parts": [
 {
 "id": "sgd",
-"name": "授業内容（SGD・第11・12回）別"
+"name": "SGD"
+},
+{
+"id": "jugyo",
+"name": "授業プリント内容"
 },
 {
 "id": "print",
-"name": "過去問プリント別"
+"name": "過去問"
 },
 {
 "id": "yoso",
-"name": "予想問題（単元別）"
+"name": "予想問題"
 }
 ],
 "groups": [
@@ -207,21 +225,21 @@ const D = {
 },
 {
 "id": "z1",
-"part": "sgd",
-"name": "第11・12回　口腔粘膜疾患・口腔ケア",
-"sub": "口腔粘膜疾患／口腔ケア"
+"part": "jugyo",
+"name": "口腔粘膜疾患・口腔ケア",
+"sub": "第11・12回｜口腔粘膜疾患／口腔ケア"
 },
 {
 "id": "z2",
-"part": "sgd",
-"name": "第11・12回　唾液腺疾患・唾液腺腫瘍",
-"sub": "唾液腺疾患／唾液腺腫瘍"
+"part": "jugyo",
+"name": "唾液腺疾患・唾液腺腫瘍",
+"sub": "第11・12回｜唾液腺疾患／唾液腺腫瘍"
 },
 {
 "id": "z3",
-"part": "sgd",
-"name": "第11・12回　脳神経・顎関節疾患",
-"sub": "脳神経・神経疾患／顎関節疾患"
+"part": "jugyo",
+"name": "脳神経・顎関節疾患",
+"sub": "第11・12回｜脳神経・神経疾患／顎関節疾患"
 }
 ],
 "questions": [
@@ -1794,7 +1812,7 @@ const D = {
 "白板症",
 "黒毛舌症",
 "再発性アフタ",
-"口腔ガンジダ症",
+"口腔カンジダ症",
 "疱疹性歯肉口内炎"
 ],
 "ans": [
@@ -1984,6 +2002,86 @@ const D = {
 "exp": "<b>【正解】<\/b>ホッツ床は口唇口蓋裂の乳児の哺乳・顎発育誘導のための装置です。上顎癌術後には顎義歯（栓塞子）を用います。<br><b>【他の選択肢】<\/b>PAP＝舌癌術後、PLP＝軟口蓋麻痺、スピーチエイド＝鼻咽腔閉鎖不全（粘膜下口蓋裂など）に用います。★",
 "star": true,
 "flag": ""
+},
+{
+"id": "p24",
+"g": "pB",
+"cat": "歯原性腫瘍",
+"q": "エナメル上皮腫について正しいのはどれか。",
+"opts": [
+"歯髄細胞から発生する",
+"上顎の大臼歯部に好発する",
+"増大すると羊皮紙様感を呈する",
+"エックス線所見で不透過像を示す",
+"組織はエナメル質に類似している"
+],
+"ans": [
+4
+],
+"multi": false,
+"exp": "<b>【正解】<\/b>エナメル上皮腫は歯原性上皮から生じる良性腫瘍で、組織像はエナメル器に類似します（ノートの答えは⑤）。<br><b>【他の選択肢】<\/b>歯髄細胞由来ではなく歯原性上皮由来。好発部位は下顎大臼歯部〜下顎角部で、エックス線では多房性（または単房性）の透過像を示します。",
+"star": false,
+"flag": "※③（羊皮紙様感：増大して骨が薄くなったとき）も成り立ちうる。授業の正答表で要確認"
+},
+{
+"id": "p35",
+"g": "pC",
+"cat": "Hotz床",
+"q": "Hotz床について正しいのはどれか。",
+"opts": [
+"口蓋形態の改善を促す",
+"上顎の形態を安定させる",
+"口腔内感染症の危険性が低下する",
+"鼻腔への食べ物の漏出が増加する",
+"哺乳がしにくくなるのが欠点である"
+],
+"ans": [
+1
+],
+"multi": false,
+"exp": "<b>【正解】<\/b>Hotz床は、口唇口蓋裂の乳児に装着して哺乳を助け、裂幅の維持・上顎の形態の安定を図る床です（ノートの答えは②）。<br><b>【他の選択肢】<\/b>装着により、鼻腔への食べ物の漏出は減り、哺乳はしやすくなります。★",
+"star": true,
+"flag": "※①③も肯定的に読めるため、授業の正答表で要確認"
+},
+{
+"id": "p42",
+"g": "pC",
+"cat": "先天異常",
+"q": "誤っているのはどれか。",
+"opts": [
+"ピエール・ロバン症候群は下顎が小さいため呼吸困難を生じる",
+"ピエール・ロバン症候群は口蓋裂を合併することが多い",
+"頭蓋骨縫合早期癒合症では早期に頭蓋縫合の癒合が生じる",
+"トリーチャー・コリンズ症候群では小顎症を伴っている",
+"トリーチャー・コリンズ症候群は上眼瞼の部分欠損が特徴である"
+],
+"ans": [
+4
+],
+"multi": false,
+"exp": "<b>【正解】<\/b>トリーチャー・コリンズ症候群（英国の眼科医が報告）の特徴は、下眼瞼の部分欠損（コロボーマ）・小顎症・耳介奇形で、上眼瞼ではありません。<br><b>【他の選択肢】<\/b>ピエール・ロバン症候群は小顎症・舌根沈下による呼吸困難を生じ、口蓋裂を合併しやすい症候群です。頭蓋骨縫合早期癒合症は、頭蓋縫合が早期に癒合します。",
+"star": false,
+"flag": ""
+},
+{
+"id": "p49",
+"g": "pC",
+"cat": "舌癌の再建",
+"q": "舌の広範囲切除後に、マイクロサージャリーを用いた<ruby>遊離組織移植<rt>ゆうりそしきいしょく<\/rt><\/ruby>として<ruby>再建<rt>さいけん<\/rt><\/ruby>に用いられるのはどれか。",
+"opts": [
+"前額皮弁",
+"前腕皮弁",
+"腓骨皮弁",
+"腹直筋皮弁",
+"大胸筋皮弁"
+],
+"ans": [
+3
+],
+"multi": false,
+"exp": "<b>【正解】<\/b>舌の広範囲切除（亜全摘）では、ボリュームが豊富な腹直筋皮弁（遊離皮弁）を用います。<br><b>【他の選択肢】<\/b>前額皮弁・大胸筋皮弁は有茎皮弁です。前腕皮弁は舌半側切除、腓骨皮弁は下顎の硬性再建に用います。",
+"star": false,
+"flag": "※ノートの書き込みは②（?付き）。前腕皮弁・腓骨皮弁も遊離皮弁のため、授業の正答表で要確認"
 },
 {
 "id": "y001",
@@ -5365,10 +5463,20 @@ const D = {
 "star": false,
 "flag": ""
 }
+],
+"desc": [
+{
+"id": "d01",
+"cat": "歯科とST",
+"q": "歯科でのSTの<ruby>役割<rt>やくわり<\/rt><\/ruby>を、歯科医・歯科衛生士との違いが分かるように述べよ。",
+"a": "歯科医は口の構造を診断し、手術や補綴装置（PAPなど）で「走れる車」をつくる。STはインストラクターとして、鼻への息漏れの改善・構音練習・摂食嚥下の訓練で、その車を安全に運転できるよう支える。歯科衛生士は口腔ケアで口腔内を清潔に保ち、STの訓練と合わせて誤嚥性肺炎を予防する。",
+"pt": "①歯科医＝構造の診断・手術・補綴装置　②ST＝構音・鼻への息漏れ・嚥下の機能訓練　③歯科衛生士＝口腔ケア（誤嚥性肺炎の予防）　④例：口唇口蓋裂の手術、舌がん後のPAP",
+"flag": ""
+}
 ]
 };
 const KEY = 'shika-v1';
-let S = {res:{}};
+let S = {res:{}, desc:{}};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 
@@ -5425,8 +5533,17 @@ function home(){
     h('button', {class:'mode', disabled: wrong.length ? null : 'disabled', onclick:()=>startQuiz(wrong, '間違えた問題')}, '間違えた問題（' + wrong.length + '）'),
     h('button', {class:'mode', disabled: flags.length ? null : 'disabled', onclick:()=>startQuiz(flags, '要確認の問題')}, '要確認（' + flags.length + '）')));
 
+  if (D.desc && D.desc.length) {
+    const dDone = D.desc.filter(d => S.desc[d.id]).length;
+    nodes.push(h('h2', {class:'sec'}, 'そのほかの学習'));
+    nodes.push(h('div', {class:'more'},
+      h('button', {class:'cat', onclick:descView},
+        h('span', {class:'nm'}, '記述問題'),
+        h('span', {class:'sb'}, '自分の言葉で説明する。模範解答と採点ポイントで自己採点'),
+        h('span', {class:'ct'}, h('span', {}, D.desc.length + '問'), h('span', {}, '採点済 ' + dDone)))));
+  }
   nodes.push(h('div', {class:'foot'},
-    h('button', {class:'link', onclick:()=>{ if(confirm('学習記録（○×）をすべて消しますか？')){ S={res:{}}; save(); home(); } }}, '学習記録をリセット')));
+    h('button', {class:'link', onclick:()=>{ if(confirm('学習記録（○×）をすべて消しますか？')){ S={res:{}, desc:{}}; save(); home(); } }}, '学習記録をリセット')));
   mount(...nodes);
 }
 
@@ -5517,6 +5634,39 @@ function resultView(){
       h('div', {class:'a'}, '正答：' + q.ans.map(i=>NUM[i] + ' ' + q.opts[i]).join(' ／ ')))));
     nodes.push(h('h2', {class:'sec'}, '間違えた問題'), ul);
   }
+  mount(...nodes);
+}
+
+/* ---------- 記述問題 ---------- */
+function descView(){
+  const nodes = [h('div', {class:'nav'},
+    h('button', {class:'back', onclick:home}, '← ホーム'),
+    h('span', {class:'ttl'}, '記述問題（自己採点）'),
+    h('span', {class:'prog'}, D.desc.filter(d=>S.desc[d.id]).length + ' / ' + D.desc.length))];
+  D.desc.forEach((d, i) => {
+    const ansBox = h('div', {});
+    const card = h('div', {class:'card dq'});
+    const btns = {};
+    function mark(v){
+      S.desc[d.id] = v; save();
+      Object.entries(btns).forEach(([k,b]) => b.classList.toggle('on', k === v));
+    }
+    const self = h('div', {class:'self'});
+    [['o','○ 書けた'],['t','△ 迷った'],['x','× 書けない']].forEach(([k,lab]) => {
+      const b = h('button', {class:k + (S.desc[d.id]===k?' on':''), onclick:()=>mark(k)}, lab);
+      btns[k] = b; self.append(b);
+    });
+    const show = h('button', {class:'btn ghost small', onclick:()=>{
+      if (ansBox.childNodes.length) { ansBox.replaceChildren(); show.textContent = '模範解答を見る'; return; }
+      ansBox.append(
+        h('div', {class:'ans'}, h('div', {html:d.a}), h('div', {class:'pt'}, '採点ポイント：' + d.pt)),
+        d.flag ? h('span', {class:'flag'}, d.flag) : null, self);
+      show.textContent = '閉じる';
+    }}, '模範解答を見る');
+    card.append(h('div', {class:'chips'}, h('span', {class:'chip'}, '記述 ' + (i+1)), d.cat ? h('span', {class:'chip'}, d.cat) : null),
+      h('div', {class:'qtext', html:d.q}), show, ansBox);
+    nodes.push(card);
+  });
   mount(...nodes);
 }
 
